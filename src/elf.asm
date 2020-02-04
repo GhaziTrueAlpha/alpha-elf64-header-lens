@@ -3,6 +3,14 @@
 bits 64
 default rel
 
+%macro EMIT 2
+    lea rsi, [%1]
+    mov rdx, %2
+    call write_str
+%endmacro
+
+%include "io.asm"
+
 section .data
 usage_msg: db "usage: elfinfo <elf64-file>", 10
 usage_len equ $ - usage_msg
@@ -10,11 +18,7 @@ usage_len equ $ - usage_msg
 section .text
 global _start
 _start:
-    mov rax, 1
-    mov rdi, 1
-    lea rsi, [usage_msg]
-    mov rdx, usage_len
-    syscall
+    EMIT usage_msg, usage_len
     mov rax, 60
     mov rdi, 64
     syscall
