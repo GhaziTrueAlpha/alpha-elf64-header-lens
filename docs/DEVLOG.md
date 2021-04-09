@@ -3,3 +3,6 @@
 ## v0.2.0 — 2019-11-15
 - capture Add self-contained syscall output helpers for strings, hex, and decimals implementation notes in...
 
+## v0.5.0 — 2021-04-09
+- polish Validate ELF64 magic, class byte, and little-endian encoding implementation notes in DEVLOG
+
