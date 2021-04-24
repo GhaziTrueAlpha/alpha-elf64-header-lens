@@ -6,3 +6,6 @@
 ## v0.5.0 — 2021-04-09
 - polish Validate ELF64 magic, class byte, and little-endian encoding implementation notes in DEVLOG
 
+## v0.6.0 — 2021-04-24
+- review Validate ELF64 magic, class byte, and little-endian encoding implementation notes in DEVLOG
+
