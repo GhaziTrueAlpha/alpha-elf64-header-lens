@@ -28,6 +28,8 @@ open_err: db "elfinfo: open failed", 10
 open_err_len equ $ - open_err
 read_err: db "elfinfo: read failed", 10
 read_err_len equ $ - read_err
+not_elf: db "elfinfo: not an ELF64 little-endian file", 10
+not_elf_len equ $ - not_elf
 
 section .text
 global _start
@@ -63,7 +65,20 @@ _start:
     mov rdi, r12
     syscall
     mov [file_len], r13
+    cmp r13, 64
+    jb .bad_elf
+    lea r14, [buf]
+    cmp dword [r14], 0x464c457f     ; 0x7f 'E' 'L' 'F'
+    jne .bad_elf
+    cmp byte [r14 + 4], 2           ; ELFCLASS64
+    jne .bad_elf
+    cmp byte [r14 + 5], 1           ; ELFDATA2LSB
+    jne .bad_elf
     xor edi, edi
+    jmp .exit
+.bad_elf:
+    EMIT not_elf, not_elf_len
+    mov edi, 65
     jmp .exit
 .usage:
     EMIT usage_msg, usage_len
