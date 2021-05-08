@@ -9,3 +9,6 @@
 ## v0.6.0 — 2021-04-24
 - review Validate ELF64 magic, class byte, and little-endian encoding implementation notes in DEVLOG
 
+## v0.8.0 — 2021-05-08
+- expand Print ELF class, object type, and target machine fields implementation notes in DEVLOG
+
