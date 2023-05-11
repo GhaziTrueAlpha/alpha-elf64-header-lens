@@ -22,6 +22,7 @@ buf:      resb BUFSZ
 file_len: resq 1
 
 section .data
+nl: db 10
 usage_msg: db "usage: elfinfo <elf64-file>", 10
 usage_len equ $ - usage_msg
 open_err: db "elfinfo: open failed", 10
@@ -30,6 +31,12 @@ read_err: db "elfinfo: read failed", 10
 read_err_len equ $ - read_err
 not_elf: db "elfinfo: not an ELF64 little-endian file", 10
 not_elf_len equ $ - not_elf
+msg_class: db "class:    ELF64", 10
+msg_class_len equ $ - msg_class
+lbl_type: db "type:     0x"
+lbl_type_len equ $ - lbl_type
+lbl_machine: db "machine:  0x"
+lbl_machine_len equ $ - lbl_machine
 
 section .text
 global _start
@@ -74,6 +81,17 @@ _start:
     jne .bad_elf
     cmp byte [r14 + 5], 1           ; ELFDATA2LSB
     jne .bad_elf
+    EMIT msg_class, msg_class_len
+    EMIT lbl_type, lbl_type_len
+    movzx rax, word [r14 + 16]
+    mov rcx, 4
+    call print_hex
+    EMIT nl, 1
+    EMIT lbl_machine, lbl_machine_len
+    movzx rax, word [r14 + 18]
+    mov rcx, 4
+    call print_hex
+    EMIT nl, 1
     xor edi, edi
     jmp .exit
 .bad_elf:
