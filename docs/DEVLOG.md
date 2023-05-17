@@ -12,3 +12,6 @@
 ## v0.8.0 — 2021-05-08
 - expand Print ELF class, object type, and target machine fields implementation notes in DEVLOG
 
+## v0.10.0 — 2023-05-17
+- summarize Dump program header, section header, and shstrtab index counts implementation notes in DEVLOG
+
