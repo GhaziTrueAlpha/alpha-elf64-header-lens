@@ -37,6 +37,12 @@ lbl_type: db "type:     0x"
 lbl_type_len equ $ - lbl_type
 lbl_machine: db "machine:  0x"
 lbl_machine_len equ $ - lbl_machine
+lbl_phnum: db "phnum:    "
+lbl_phnum_len equ $ - lbl_phnum
+lbl_shnum: db "shnum:    "
+lbl_shnum_len equ $ - lbl_shnum
+lbl_shstrndx: db "shstrndx: "
+lbl_shstrndx_len equ $ - lbl_shstrndx
 
 section .text
 global _start
@@ -91,6 +97,18 @@ _start:
     movzx rax, word [r14 + 18]
     mov rcx, 4
     call print_hex
+    EMIT nl, 1
+    EMIT lbl_phnum, lbl_phnum_len
+    movzx rax, word [r14 + 56]
+    call print_dec
+    EMIT nl, 1
+    EMIT lbl_shnum, lbl_shnum_len
+    movzx rax, word [r14 + 60]
+    call print_dec
+    EMIT nl, 1
+    EMIT lbl_shstrndx, lbl_shstrndx_len
+    movzx rax, word [r14 + 62]
+    call print_dec
     EMIT nl, 1
     xor edi, edi
     jmp .exit
