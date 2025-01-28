@@ -15,3 +15,6 @@
 ## v0.10.0 — 2023-05-17
 - summarize Dump program header, section header, and shstrtab index counts implementation notes in DEVLOG
 
+## v0.12.0 — 2025-01-28
+- outline Report 64-bit entry point and program/section header table offsets implementation notes in DEVLOG
+
