@@ -18,3 +18,6 @@
 ## v0.12.0 — 2025-01-28
 - outline Report 64-bit entry point and program/section header table offsets implementation notes in DEVLOG
 
+## v0.13.0 — 2025-02-07
+- polish Report 64-bit entry point and program/section header table offsets implementation notes in DEVLOG
+
