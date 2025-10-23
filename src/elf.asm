@@ -37,6 +37,12 @@ lbl_type: db "type:     0x"
 lbl_type_len equ $ - lbl_type
 lbl_machine: db "machine:  0x"
 lbl_machine_len equ $ - lbl_machine
+lbl_entry: db "entry:    0x"
+lbl_entry_len equ $ - lbl_entry
+lbl_phoff: db "phoff:    0x"
+lbl_phoff_len equ $ - lbl_phoff
+lbl_shoff: db "shoff:    0x"
+lbl_shoff_len equ $ - lbl_shoff
 lbl_phnum: db "phnum:    "
 lbl_phnum_len equ $ - lbl_phnum
 lbl_shnum: db "shnum:    "
@@ -96,6 +102,21 @@ _start:
     EMIT lbl_machine, lbl_machine_len
     movzx rax, word [r14 + 18]
     mov rcx, 4
+    call print_hex
+    EMIT nl, 1
+    EMIT lbl_entry, lbl_entry_len
+    mov rax, [r14 + 24]
+    mov rcx, 16
+    call print_hex
+    EMIT nl, 1
+    EMIT lbl_phoff, lbl_phoff_len
+    mov rax, [r14 + 32]
+    mov rcx, 16
+    call print_hex
+    EMIT nl, 1
+    EMIT lbl_shoff, lbl_shoff_len
+    mov rax, [r14 + 40]
+    mov rcx, 16
     call print_hex
     EMIT nl, 1
     EMIT lbl_phnum, lbl_phnum_len
