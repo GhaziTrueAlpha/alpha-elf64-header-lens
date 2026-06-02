@@ -8,6 +8,7 @@ default rel
 %define SYS_close 3
 %define SYS_exit  60
 %define BUFSZ     1048576
+%define MAXSECS   48
 
 %macro EMIT 2
     lea rsi, [%1]
@@ -18,8 +19,11 @@ default rel
 %include "io.asm"
 
 section .bss
-buf:      resb BUFSZ
-file_len: resq 1
+buf:         resb BUFSZ
+file_len:    resq 1
+sec_count:   resq 1
+strtab_ptr:  resq 1
+strtab_size: resq 1
 
 section .data
 nl: db 10
@@ -49,6 +53,22 @@ lbl_shnum: db "shnum:    "
 lbl_shnum_len equ $ - lbl_shnum
 lbl_shstrndx: db "shstrndx: "
 lbl_shstrndx_len equ $ - lbl_shstrndx
+sec_prefix: db "  ["
+sec_prefix_len equ $ - sec_prefix
+sec_mid: db "] "
+sec_mid_len equ $ - sec_mid
+sec_size: db " size=0x"
+sec_size_len equ $ - sec_size
+sec_off: db " off=0x"
+sec_off_len equ $ - sec_off
+sec_pad: times 20 db ' '
+sec_pad_len equ 20
+bad_name: db "<bad>"
+bad_name_len equ $ - bad_name
+msg_too_many: db "  (listing truncated)", 10
+msg_too_many_len equ $ - msg_too_many
+msg_bad_table: db "  (section table out of range)", 10
+msg_bad_table_len equ $ - msg_bad_table
 
 section .text
 global _start
@@ -131,6 +151,7 @@ _start:
     movzx rax, word [r14 + 62]
     call print_dec
     EMIT nl, 1
+    call list_sections
     xor edi, edi
     jmp .exit
 .bad_elf:
@@ -151,3 +172,5 @@ _start:
 .exit:
     mov rax, SYS_exit
     syscall
+
+%include "sections.asm"
