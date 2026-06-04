@@ -21,3 +21,6 @@
 ## v0.13.0 — 2025-02-07
 - polish Report 64-bit entry point and program/section header table offsets implementation notes in DEVLOG
 
+## v0.16.0 — 2026-06-04
+- document Resolve section names through e_shstrndx and pad name columns implementation notes in DEVLOG
+
