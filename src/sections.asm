@@ -3,32 +3,46 @@ list_sections:
     push rbx
     push rbp
     push r15
-    movzx rax, word [r14 + 60]
+
+    movzx rax, word [r14 + 60]      ; e_shnum
+    test rax, rax
+    jnz .have_shnum
+    mov rcx, [r14 + 40]             ; extended numbering: shdr[0].sh_size
+    lea rdx, [rcx + 64]
+    cmp rdx, [file_len]
+    ja .bad_table
+    lea rbx, [r14 + rcx]
+    mov rax, [rbx + 32]
+.have_shnum:
     mov [sec_count], rax
     test rax, rax
     jz .done
-    mov rcx, [r14 + 40]
+    mov rcx, [r14 + 40]             ; e_shoff
     mov rdx, rax
     shl rdx, 6
     add rdx, rcx
+    jc .bad_table
     cmp rdx, [file_len]
     ja .bad_table
+
     movzx r15, word [r14 + 62]      ; e_shstrndx
     cmp r15, rax
     jae .bad_table
     mov rbx, r15
     shl rbx, 6
     add rbx, rcx
-    add rbx, r14
-    mov rbp, [rbx + 24]             ; shstrtab offset
-    mov rdx, [rbx + 32]             ; shstrtab size
+    add rbx, r14                    ; shstrtab section header
+    mov rbp, [rbx + 24]             ; sh_offset
+    mov rdx, [rbx + 32]             ; sh_size
     mov rax, rbp
     add rax, rdx
+    jc .bad_table
     cmp rax, [file_len]
     ja .bad_table
-    add rbp, r14
+    add rbp, r14                    ; shstrtab content base
     mov [strtab_ptr], rbp
     mov [strtab_size], rdx
+
     xor r15, r15
 .sec_loop:
     cmp r15, [sec_count]
@@ -39,11 +53,13 @@ list_sections:
     shl rbx, 6
     mov rcx, [r14 + 40]
     add rbx, rcx
-    add rbx, r14
+    add rbx, r14                    ; shdr pointer
+
     EMIT sec_prefix, sec_prefix_len
     mov rax, r15
     call print_dec
     EMIT sec_mid, sec_mid_len
+
     mov eax, dword [rbx]            ; sh_name
     cmp rax, [strtab_size]
     jae .bad_name
