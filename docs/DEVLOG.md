@@ -24,3 +24,6 @@
 ## v0.16.0 — 2026-06-04
 - document Resolve section names through e_shstrndx and pad name columns implementation notes in DEVLOG
 
+## v0.19.0 — 2026-10-21
+- prepare Add regression script checking headers, names, and error exit codes implementation notes in DEVLOG
+
