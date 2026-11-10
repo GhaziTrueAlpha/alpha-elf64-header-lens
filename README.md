@@ -4,15 +4,15 @@
 
 **Stack:** Assembly (x86-64 NASM)
 
-**Status:** v0.19.0 development checkpoint (2026-10-21)
+**Status:** v0.21.0 development checkpoint (2026-11-10)
 
 ## Recent checkpoints
-- v0.14.0 (2025-10-23): Report 64-bit entry point and program/section header table offsets
-- v0.15.0 (2026-06-02): Add section table walker that prints indices, sizes, and file offsets
 - v0.16.0 (2026-06-04): document Resolve section names through e_shstrndx and pad name columns implementation notes in DEVLOG
 - v0.17.0 (2026-09-08): Resolve section names through e_shstrndx and pad name columns
 - v0.18.0 (2026-10-10): Harden section walker with extended e_shnum and overflow checks
 - v0.19.0 (2026-10-21): prepare Add regression script checking headers, names, and error exit codes implementation notes in DEVLOG
+- v0.20.0 (2026-11-08): Add regression script checking headers, names, and error exit codes
+- v0.21.0 (2026-11-10): record Handle --help, print section count summary, and extend regression tests implementation notes in DEVLOG
 
 ## Next milestone
-- v0.20.0: Add regression script checking headers, names, and error exit codes
+- v1.0.0: Handle --help, print section count summary, and extend regression tests

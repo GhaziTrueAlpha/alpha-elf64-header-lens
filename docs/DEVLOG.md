@@ -27,3 +27,6 @@
 ## v0.19.0 — 2026-10-21
 - prepare Add regression script checking headers, names, and error exit codes implementation notes in DEVLOG
 
+## v0.21.0 — 2026-11-10
+- record Handle --help, print section count summary, and extend regression tests implementation notes in DEVLOG
+
