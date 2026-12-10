@@ -1,5 +1,5 @@
 ; elfinfo - minimal ELF64 header and section inspector (Linux x86-64, NASM)
-; Build: ./build.sh
+; Build: ./build.sh    Usage: ./elfinfo [--help] <elf64-file>
 bits 64
 default rel
 
@@ -27,7 +27,7 @@ strtab_size: resq 1
 
 section .data
 nl: db 10
-usage_msg: db "usage: elfinfo <elf64-file>", 10
+usage_msg: db "usage: elfinfo [--help] <elf64-file>", 10
 usage_len equ $ - usage_msg
 open_err: db "elfinfo: open failed", 10
 open_err_len equ $ - open_err
@@ -53,6 +53,8 @@ lbl_shnum: db "shnum:    "
 lbl_shnum_len equ $ - lbl_shnum
 lbl_shstrndx: db "shstrndx: "
 lbl_shstrndx_len equ $ - lbl_shstrndx
+lbl_secsum: db "sections: "
+lbl_secsum_len equ $ - lbl_secsum
 sec_prefix: db "  ["
 sec_prefix_len equ $ - sec_prefix
 sec_mid: db "] "
@@ -73,18 +75,27 @@ msg_bad_table_len equ $ - msg_bad_table
 section .text
 global _start
 _start:
-    mov rax, [rsp]
+    mov rax, [rsp]                  ; argc
     cmp rax, 2
     jl .usage
-    mov rdi, [rsp + 16]
+    mov rdi, [rsp + 16]             ; argv[1]
+    cmp byte [rdi], '-'
+    jne .open
+    cmp byte [rdi + 1], 'h'
+    je .help
+    cmp byte [rdi + 1], '-'
+    jne .open
+    cmp byte [rdi + 2], 'h'
+    je .help
+.open:
     mov rax, SYS_open
-    xor esi, esi
+    xor esi, esi                    ; O_RDONLY
     xor edx, edx
     syscall
     test rax, rax
     js .open_fail
-    mov r12, rax
-    xor r13, r13
+    mov r12, rax                    ; fd
+    xor r13, r13                    ; total bytes read
 .read_loop:
     mov rax, SYS_read
     mov rdi, r12
@@ -151,12 +162,16 @@ _start:
     movzx rax, word [r14 + 62]
     call print_dec
     EMIT nl, 1
+    EMIT lbl_secsum, lbl_secsum_len
+    movzx rax, word [r14 + 60]
+    call print_dec
+    EMIT nl, 1
     call list_sections
     xor edi, edi
     jmp .exit
-.bad_elf:
-    EMIT not_elf, not_elf_len
-    mov edi, 65
+.help:
+    EMIT usage_msg, usage_len
+    xor edi, edi
     jmp .exit
 .usage:
     EMIT usage_msg, usage_len
@@ -169,6 +184,10 @@ _start:
 .read_fail:
     EMIT read_err, read_err_len
     mov edi, 74
+    jmp .exit
+.bad_elf:
+    EMIT not_elf, not_elf_len
+    mov edi, 65
 .exit:
     mov rax, SYS_exit
     syscall
